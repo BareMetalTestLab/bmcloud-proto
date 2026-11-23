@@ -12,13 +12,13 @@ Single source of truth for both ends:
 
 One WSS binary frame = exactly one encoded envelope: `DeviceMessage` from the
 stand, `ServerMessage` from the server. Control frames (capabilities,
-heartbeat, jobs, acks) always overtake bulk transfer chunks in the send
+pings, jobs, acks) always overtake bulk transfer chunks in the send
 queue — on both ends.
 
 ## Layout
 
 ```
-proto/bmcloud/device.proto   # envelopes, capabilities, heartbeat, jobs, transfers
+proto/bmcloud/device.proto   # envelopes, capabilities, jobs, transfers
 proto/bmcloud/streams.proto  # peripheral IO: StreamData, CanFrame, Event, open/close
 nanopb.options               # MCU field limits; Rust builds ignore it
 ```
