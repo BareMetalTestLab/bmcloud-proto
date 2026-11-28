@@ -5,8 +5,6 @@ bmcloud.Capabilities.firmware_version max_length:32
 bmcloud.Capabilities.peripherals      max_count:16
 bmcloud.Capabilities.peripherals      max_length:16
 
-bmcloud.StreamData.data          max_size:1024
-
 bmcloud.CanFrame.data            max_size:8
 
 bmcloud.Event.kind               max_length:24
@@ -25,3 +23,4 @@ bmcloud.TransferBegin.sha256     max_size:32
 
 # StreamOpen configs have no variable-size fields; nothing to bound.
 bmcloud.ServerMessage.transfer_chunk submsg_callback:true
+bmcloud.ServerMessage.stream_data   submsg_callback:true
