@@ -20,7 +20,6 @@ bmcloud.Firmware.sha256          max_size:32
 bmcloud.StreamOpen.peripheral    max_length:16
 
 bmcloud.TransferBegin.sha256     max_size:32
-bmcloud.TransferChunk.data       max_size:8192
 
 # StreamOpen configs have no variable-size fields; nothing to bound.
 bmcloud.ServerMessage.transfer_chunk submsg_callback:true

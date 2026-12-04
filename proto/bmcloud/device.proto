@@ -62,7 +62,7 @@ message ServerMessage {
     StreamClose   stream_close   = 5;
     StreamData    stream_data    = 6;  // writes toward the peripheral
     TransferBegin transfer_begin = 7;  // blob download begins
-    TransferChunk transfer_chunk = 8;  // 8–16 KB, overtaken by control
+    TransferChunk transfer_chunk = 8;  // ≤8 KB, overtaken by control
     TransferEnd   transfer_end   = 9;
   }
 }
@@ -88,7 +88,7 @@ message Firmware {
   bytes  sha256      = 3;   // 32 bytes; verified BEFORE flashing
 }
 
-// Blob transfer, server → stand (firmware downloads). Chunks of 8–16 KB;
+// Blob transfer, server → stand (firmware downloads). Chunks of ≤8 KB;
 // control frames overtake them; sha256 verified at TransferEnd.
 message TransferBegin {
   uint32 transfer_id = 1;   // server-assigned
@@ -99,7 +99,7 @@ message TransferBegin {
 message TransferChunk {
   uint32 transfer_id = 1;
   uint64 offset      = 2;
-  bytes  data        = 3;   // 8–16 KB
+  bytes  data        = 3;   // ≤8 KB
 }
 
 message TransferEnd {
