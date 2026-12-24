@@ -80,6 +80,7 @@ message Error {
 message Job {
   uint64   job_id   = 1;
   Firmware firmware = 2;
+  bool     self     = 3; // flash the stand itself instead of the DUT
 }
 
 message Firmware {
